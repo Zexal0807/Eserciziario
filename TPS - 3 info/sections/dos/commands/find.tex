@@ -1,0 +1,18 @@
+Per cercare una stringa di testo all'interno di uno o più file si usa il comando \emph{FIND}. La stringa va racchiusa tra virgolette e seguita dal nome del file, il comande restituisce tutta la riga in cui trova la stringa, la ricerca è case-sensitive, con il parametro \emph{I} la ricerca è case-insenstive
+
+\begin{dosbox}
+C:\SCUOLA>FIND "ver" appunti.txt
+
+---------- APPUNTI.TXT
+La verifica di informatica è fissata per lunedì
+Ricordarsi di ripassare prima della verifica
+\end{dosbox}
+
+\noindent
+Con il parametro \emph{C} non restituisce la lista ma il numero di occorrenze.
+
+\begin{dosbox}
+C:\SCUOLA>FIND /C "verifica" appunti.txt
+
+---------- APPUNTI.TXT: 2
+\end{dosbox}

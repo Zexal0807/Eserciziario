@@ -548,6 +548,240 @@ Mostra l'evoluzione delle pagine allocate in memoria dati le seguenti pagine ric
 
 \eserciziopy{allocazione_pagine}
 
+%----------------------------------------------------------------------------------------
+%	PART 4
+%----------------------------------------------------------------------------------------
+
+\part{MS-DOS}
+
+%----------------------------------------------------------------------------------------
+%   CHAPTER 11
+%----------------------------------------------------------------------------------------
+
+\chapter{Comandi principali di MS-DOS}
+
+\section{Volumi e lettere di unità}
+
+Un \textbf{volume} è un'area di memorizzazione (floppy, partizione di un disco rigido, ecc.) con un proprio file system. Ogni volume è identificato da una \textbf{lettera di unità} seguita da due punti. 
+
+\noindent
+Le lettere \texttt{A:} e \texttt{B:} erano assegnate ai floppy disk, mentre \texttt{C:} era di norma la prima partizione del disco rigido, a oggi è rimasto solo quest'ultimo. A tutte le successive unità di memorizzazzione collegate viene assegnata automaticamente una lettere in sequenza.
+
+\noindent
+Ogni volume è un albero di file indipendente dagli altri: a differenza di
+Unix, che ha un'unica radice \texttt{/}, in DOS esiste una radice
+per ogni unità.
+
+\begin{center}
+\begin{tikzpicture}[
+  vol/.style={draw, rounded corners, minimum width=2.4cm, minimum height=1.1cm,
+              align=center, fill=blue!10},
+  pc/.style={draw, thick, minimum width=3cm, minimum height=1cm, fill=gray!15}]
+  \node[pc] (pc) {Computer};
+  \node[vol, below left=1.2cm and 1.2cm of pc]  (a) {\texttt{A:}\\floppy 3,5"};
+  \node[vol, below=1.2cm of pc]                 (c) {\texttt{C:}\\disco rigido};
+  \node[vol, below right=1.2cm and 1.2cm of pc] (d) {\texttt{D:}\\seconda unità};
+  \draw[-{Stealth}] (pc) -- (a);
+  \draw[-{Stealth}] (pc) -- (c);
+  \draw[-{Stealth}] (pc) -- (d);
+\end{tikzpicture}
+\end{center}
+
+Per passare da un'unità all'altra basta digitare la sua lettera seguita dai due punti
+
+\begin{dosbox}
+C:\>A:
+A:\>C:
+C:\>
+\end{dosbox}
+
+\section{File e root}
+
+Le prime verisioni di DOS usavano nomi dei file con lunghezza massima di 8 caratteri e massimo 3 caratteri per l'estensione del file. Alcuni caratteri erano (e sono ancora oggi) vietati questo perchè servivano per alcuni comandi:
+
+\begin{itemize}
+    \item < (minore)
+    \item > (maggiore)
+    \item | (pipeline)
+    \item \textbackslash\ (backslash)
+    \item / (slash)
+    \item ? (punto di domanda)
+    \item * (asterisco)
+    \item - (trattino)
+\end{itemize}
+
+\vspace{0.5cm}
+\noindent
+La \emph{root} (radice) è il livello più alto di un'unità, partendo dalla root è possibile, diramandosi ad albero, raggiungere tutti i file e cartelle presenti nell'unità.
+\noindent
+Il simbolo della root è \textbackslash\ (backslash), tale simbolo è comparso la prima volta nel 1983, quando furono introdotte le sottodirectory, i sistemi Unix usando / (slash) come root, Microsoft avrebbo voluto seguire questo standard ma IBM si oppose, per questo motivo, in DOS viene usato il backslash come root e separatore di direcotry mentre e lo slash per le opzioni dei comandi (mentre in Unix si usa il trattino).
+
+\vspace{0.5cm}
+\noindent
+Spesso troviamo il simbolo della root  affianco alla lettere dell'unità a simboleggiare che ci troviamo nella root di tale unità.
+
+\emph{Es. \texttt{C:\textbackslash}}
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\ttfamily\small, level distance=1.2cm,
+  level 1/.style={sibling distance=3.4cm},
+  level 2/.style={sibling distance=2.2cm},
+  root/.style={draw, fill=red!15, rounded corners},
+  dir/.style={draw, fill=yellow!25, rounded corners},
+  file/.style={draw, fill=white}]
+  \node[root] {C:\textbackslash\ (root)}
+    child { node[dir] {DOS}
+      child { node[file] {FORMAT.COM} }
+      child { node[file] {EDIT.COM} } }
+    child { node[dir] {SCUOLA}
+      child { node[dir] {INFO}
+        child { node[file] {TEMA.TXT} } } }
+    child { node[file] {COMMAND.COM} };
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Se guardiamo l'elenco dei file i cartelle presenti in una direcotory (con il comando DIR).
+
+\begin{dosbox}
+C:\SCUOLA\INFO>DIR
+ Directory di C:\SCUOLA\INFO
+
+.            <DIR>      10-12-93   9:00
+..           <DIR>      10-12-93   9:00
+TEMA     TXT       2048 10-12-93   9:05
+\end{dosbox}
+
+\noindent
+Notiamo che all'interno di ogni directory sono sempre presenti due sottodirectory speciali:
+
+\begin{itemize}
+    \item \texttt{.} (\emph{punto}) indica la directory \textbf{corrente};
+    \item \texttt{..} (\emph{punto punto}) indica la directory \textbf{padre}, cioè quella che contiene la directory corrente.
+\end{itemize}
+
+\noindent
+Queste servono come scorciatoie per muoversi nell'albero senza scrivere il percorso completo. La radice non ha un padre, quindi \texttt{CD ..} in \texttt{C:\textbackslash} non ha effetto.
+
+\section{Gestione degli spazi}
+Gli spazi sia nei nomi dei file che nei nomi delle directory sono particolarmente ostici da gestire, in quanto uno spazio in DOS significa la fine di un comando e l'inizo del successivo; è quindi sempre meglio evitare di usarli, se ciò non fosse possibile è necessario mettere tutto il percorso tra doppi apici
+
+\begin{dosbox}
+C:\SCUOLA>CD "INFO LAB"
+C:\SCUOLA\INFO LAB>
+\end{dosbox}
+
+\newpage
+
+\section{Comandi principali}
+
+\subsection{Pulizia dello schermo}
+\input{sections/dos/commands/cls.tex}
+
+\subsection{Spostamento tra le directory}
+\input{sections/dos/commands/cd.tex}
+
+\subsection{Elenco file e directory}
+\input{sections/dos/commands/dir.tex}
+
+\subsection{Creazione di directory}
+\input{sections/dos/commands/md.tex}
+
+\subsection{Creazione di file}
+\input{sections/dos/commands/echo.tex}
+
+\subsection{Copia di file}
+\input{sections/dos/commands/copy.tex}
+
+\subsection{Rinominare file e directory}
+\input{sections/dos/commands/ren_move.tex}
+
+\subsection{Eliminazione di file e directory}
+\input{sections/dos/commands/del_rd.tex}
+
+\subsection{Ricerca di testo}
+\input{sections/dos/commands/find.tex}
+
+\subsection{Ordinamento}
+\input{sections/dos/commands/sort.tex}
+
+\newpage
+
+\section{Esercizi su MS-DOS}
+
+
+%----------------------------------------------------------------------------------------
+%   CHAPTER 12
+%----------------------------------------------------------------------------------------
+\chapter{Documentazione comandi principali}
+
+\paragraph{CD}
+\input{sections/dos/helper/cd.tex}
+
+
+
+% CD     :   spostarsi da una directory all' altra
+% CD..   :   tornare indietro alla directory precedente
+% CD\    :   tornare alla directory principale
+
+% CLS : cancella lo schermo
+
+% DIR: Visualizza l'elenco di file e directory di una directory 
+% DIR /S : Mostra file della directory e delle relative sottodirectory
+% DIR /B : Mostra solamente il nome di file e directory escludendo tutte le altre informazioni
+
+% DATE: Visualizza la data permettendo di impostarne una nuova
+% TIME: Visualizza l'orario permettendo di impostarne uno nuovo
+% DATE /T: Visualizza solamente la data
+% TIME /T: Visualizza solamente l'orario
+
+% MD: crea una directory (può essere utilizzato anche il comando MKDIR)
+% RD: elimina una directory solo se è vuota (può essere utilizzato anche il comando RMDIR)
+% RD /S: elimina una directory e tutte le sue sottodirectory presenti in essa.(Chiede conferma di cancellazione)
+% RD /S /Q: elimina una directory e tutte le sue sottodirectory presenti in essa.(NON chiede conferma di cancellazione)
+
+% COPY: Copia uno o più presenti in una directory in un'altra directory
+% MOVE: Sposta uno o più presenti in una directory in un'altra directory
+% RENAME: Rinominare un file o una directory (può essere utilizzato anche il comando REN). Può essere utilizzato anche il comando MOVE
+% DEL: cancellare un file
+
+% HELP "nome del comando" : visualizza la funzione del comando indicato e tutti i suoi attributi(può essere utilizzato anche "NOME DEL COMANDO"/?)
+% TREE: visualizza graficamente la struttura di una direcroty
+
+% TYPE: visualizza il contenuto di un file
+% MORE: visualizza il contenuto di un file 29 righe per volta
+
+% SORT: attende l'inserimento di stringhe per poi ordinarle (per terminare la digitazione : CTRL+Z e in seguito INVIO)
+% SORT "nomefile.est": ordina una file in modo alfabeticamente crescente 
+% SORT /R: ordina una file in modo alfabeticamente decrescente
+
+% FIND : ricerca di una stringa in un file: SINTASSI - FIND "stringa" FILE.TXT
+
+% EXIT: Termina il programma CMD.EXE (interprete dei comandi).
+
+
+% ***CARATTERI JOLLY***
+%  ? --> sostituisce un qualsiasi carattere
+%  * --> sostituisce una qualsiasi stringa
+
+
+% ***OPERATORI REINDIRIZZAMENTO INPUT/OUTPUT***
+
+%  > : operatore reindirizzamento output( es. dir > file.txt ----> l'output del comando dir viene inserito in file chiamato FILE.TXT)
+%  >> : operatore che inserisce l'output reindirizzato nella prima riga disponibile del file indicato
+%  <  : operatore reindirizzamento input ( condidera il file indicato come input per eserguire un comando : es. SORT < FILE.TXT  )
+
+
+
+%----------------------------------------------------------------------------------------
+%   CHAPTER 13
+%----------------------------------------------------------------------------------------
+\chapter{File batch}
+
+\section{Cosa sono i file batch}
+
+
 
 
 \end{document}

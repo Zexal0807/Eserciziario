@@ -1,0 +1,43 @@
+Per eliminare uno o più file si usa il comando \emph{DEL} o \emph{ERASE}, fornendo come parametro il nome del file. È possibile usare i caratteri jolly per eliminare più file contemporaneamente.
+
+\begin{dosbox}
+C:\SCUOLA>DEL esercizi.pdf
+C:\SCUOLA>DEL *.tmp
+\end{dosbox}
+
+\noindent
+Con il parametro \emph{P} chiede conferma prima di eliminare ogni file
+
+\begin{dosbox}
+C:\SCUOLA>DEL /P vecchio.bak
+C:\SCUOLA\vecchio.bak, Eliminare (Y/N)? Y
+C:\SCUOLA\>
+\end{dosbox}
+
+\noindent
+Al contrario con il paramentro \emph{F} forza l'eliminazione anche dei file di sola lettura. 
+
+\noindent
+\textbf{Nota:} Il comando \emph{DEL} non elimina le directory e i file cancellati non vengono spostati nel cestino, quindi l'operazione non è reversibile.
+
+\noindent
+Per eliminare una directory si usa il comando \emph{RD} o \emph{RMDIR} (Remove Directory), che elimina una directory a consizione che sia vuota
+
+\begin{dosbox}
+C:\SCUOLA>RD MATEMATICA
+\end{dosbox}
+
+\noindent
+Con il parametro \emph{S} elimina anche tutto il suo contenuto.
+
+\begin{dosbox}
+C:\SCUOLA>RD /S INFO\PROGETTI
+INFO\PROGETTI, Sei sicuro (S/N)? S
+\end{dosbox}
+
+\noindent
+Il parametro \emph{Q} (quiet) evita la richiesta di conferma, e funziona solo se è presente anche il parametro \emph{S}.
+
+\begin{dosbox}
+C:\SCUOLA>RD /S /Q INFO
+\end{dosbox}

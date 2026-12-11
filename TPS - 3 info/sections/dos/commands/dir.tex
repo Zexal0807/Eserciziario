@@ -1,0 +1,63 @@
+Per visualizzare l'elenco dei file e delle directory presenti in una directory si usa il comando \emph{DIR}
+
+\begin{dosbox}
+C:\SCUOLA>DIR
+ Il volume nell'unità C è Windows
+ Numero di serie del volume: 9A3B-E94C
+
+ Directory di C:\SCUOLA
+
+05/12/2026  10:04    <DIR>          .
+10/12/2026  09:46    <DIR>          ..
+24/09/2026  06:50           295.969 esercizi.pdf
+09/12/2026  15:06    <DIR>          INFO
+09/12/2026  15:06    <DIR>          INFO LAB
+               1 File       295.969 byte
+               4 Directory  80.549.216.256 byte disponibili
+\end{dosbox}
+
+\noindent
+Si nota come per ogni riga vengono visualizzati se è o meno una directory, la dimensione dei file e, in fondo, la dimensione totale dei files nella directory e lo spazio ancora disponibile
+
+\noindent
+Usando l'opzione \emph{S} è possibile mostrare anche le sotto-directory
+
+\begin{dosbox}
+C:\SCUOLA>DIR /S
+ Il volume nell'unità C è Windows
+ Numero di serie del volume: 9A3B-E94C
+
+ Directory di C:\SCUOLA
+
+05/12/2026  10:04    <DIR>          .
+10/12/2026  09:46    <DIR>          ..
+24/09/2026  06:50           295.969 esercizi.pdf
+09/12/2026  15:06    <DIR>          INFO
+09/12/2026  15:06    <DIR>          INFO LAB
+               1 File       295.969 byte
+               4 Directory  80.549.216.256 byte disponibili
+
+ Directory di C:\SCUOLA\INFO
+
+05/12/2026  10:04    <DIR>          .
+10/12/2026  09:46    <DIR>          ..
+               0 File             0 byte
+               2 Directory  80.549.216.256 byte disponibili
+
+Directory di C:\SCUOLA\INFO LAB
+
+05/12/2026  10:04    <DIR>          .
+10/12/2026  09:46    <DIR>          ..
+               0 File             0 byte
+               2 Directory  80.549.216.256 byte disponibili
+\end{dosbox}
+
+\noindent
+Usando l'opzione \emph{B} è verranno mostrati solo i nomi dei file e cartelle senza ulteriori informazioni
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B
+esercizi.pdf
+INFO
+INFO LAB
+\end{dosbox}

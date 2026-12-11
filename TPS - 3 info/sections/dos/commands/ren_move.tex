@@ -1,0 +1,28 @@
+Per cambiare il nome di un file si usa il comando \emph{REN} o \emph{RENAME}, fornendo come parametri il nome attuale e il nuovo nome. Il nuovo nome deve essere indicato senza percorso, perché l'elemento rimane nella stessa posizione.
+
+\begin{dosbox}
+C:\SCUOLA>REN esercizi.pdf compiti.pdf
+\end{dosbox}
+
+\newpage
+
+\noindent
+Allo stesso modo è possibile rinominare una cartella
+
+\begin{dosbox}
+C:\SCUOLA>REN "INFO LAB" LABORATORIO
+\end{dosbox}
+
+\noindent
+Per spostare file o directory da una posizione a un'altra si usa il comando \emph{MOVE}, con origine e destinazione come parametri. Lo stesso comando permette anche di rinominare un file o una directory, se la destinazione si trova nella stessa posizione dell'origine.
+
+\begin{dosbox}
+C:\SCUOLA>MOVE esercizi.pdf INFO
+        1 file spostati.
+C:\SCUOLA>MOVE INFO\esercizi.pdf INFO\compiti.pdf
+        1 file spostati.
+C:\SCUOLA>MOVE INFO "INFO 2026"
+\end{dosbox}
+
+\noindent
+A differenza di \emph{COPY}, il file di origine non esiste più dopo l'operazione. Per rinominare un file si può usare anche il comando \emph{REN} (o \emph{RENAME}).

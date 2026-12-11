@@ -11,7 +11,26 @@
 \usepackage{graphicx}
 % \usepackage{tikz}
 \usetikzlibrary{calc, circuits.logic.US, positioning}
+\usetikzlibrary{trees,shapes,arrows.meta,positioning}
+
 \tikzset{circuit logic US, every circuit symbol/.style={scale=1.2}}
 \usepackage{booktabs}
 
 \usepackage[none]{hyphenat}
+
+% Finestra in stile DOS
+\tcbuselibrary{listings}
+
+\newtcblisting{dosbox}{
+  colback=black, colframe=gray!60, coltext=white,
+  listing only, boxrule=0.8pt, arc=1mm,
+  listing options={
+    basicstyle=\ttfamily\small\color{white},
+    columns=fixed,
+    keepspaces=true,
+    showstringspaces=false,
+    literate=
+      {è}{{\`e}}1 {à}{{\`a}}1 {ù}{{\`u}}1
+      {ì}{{\`i}}1 {ò}{{\`o}}1 {é}{{\'e}}1
+  }
+}
