@@ -672,6 +672,86 @@ C:\SCUOLA>CD "INFO LAB"
 C:\SCUOLA\INFO LAB>
 \end{dosbox}
 
+
+\section{Caratteri jolly}
+I caratteri jolly permettono di indicare più file con un unico nome, sostituendo una parte del nome con un carattere speciale:
+
+\begin{itemize}
+    \item \texttt{*} sostituisce una qualsiasi sequenza di caratteri (anche vuota);
+    \item \texttt{?} sostituisce un singolo carattere.
+\end{itemize}
+
+\noindent
+Supponiamo di avere una directory che contenga i file:
+
+\begin{itemize}
+    \item \texttt{appunti.txt}
+    \item \texttt{relazione1.txt}
+    \item \texttt{relazione2.txt}
+    \item \texttt{relazione10.txt}
+    \item \texttt{esercizi.pdf}
+    \item \texttt{foto.jpg}
+\end{itemize}
+
+\begin{dosbox}
+C:\SCUOLA>DIR *.txt /B
+appunti.txt
+relazione1.txt
+relazione10.txt
+relazione2.txt
+\end{dosbox}
+
+\begin{dosbox}
+C:\SCUOLA>DIR relazione?.txt /B
+relazione1.txt
+relazione2.txt
+\end{dosbox}
+
+\begin{dosbox}
+C:\SCUOLA>DIR relazione*.txt /B
+relazione1.txt
+relazione10.txt
+relazione2.txt
+\end{dosbox}
+
+\noindent
+I caratteri jolly possono essere usati con tutti i comandi che operano sui file, come \emph{DEL}, \emph{COPY}, \emph{MOVE} e \emph{REN}.
+
+\newpage
+
+\section{Reindirizzamento di input e output}
+Ogni comando comunica con l'esterno attraverso tre canali standard, identificati da un numero:
+
+\begin{center}
+    \begin{tabular}{|c|l|l|}
+        \hline
+        \textbf{Numero} & \textbf{Nome} & \textbf{Funzione} \\
+        \hline
+        0 & \emph{stdin} (standard input) & dati in ingresso, normalmente la tastiera \\
+        1 & \emph{stdout} (standard output) & risultato del comando, normalmente il video \\
+        2 & \emph{stderr} (standard error) & messaggi di errore, normalmente il video \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\noindent
+Il reindirizzamento permette di collegare questi canali a dei file invece che a tastiera e video. Per fare ciò si usano i simboli \texttt{>} e \texttt{<}; ecco la lista completa:
+
+\begin{center}
+    \begin{tabular}{|c|l|}
+        \hline
+        \textbf{Operatore} & \textbf{Significato} \\
+        \hline
+        \texttt{>} & output su file, sovrascrive il contenuto \\
+        \texttt{>}\texttt{>} & output su file, aggiunge in fondo (\emph{append}) \\
+        \texttt{<} & input letto da file \\
+        \texttt{2>} & errori su file, sovrascrive il contenuto \\
+        \texttt{2}\texttt{>}\texttt{>} & errori su file, aggiunge in fondo \\
+        \hline
+    \end{tabular}
+\end{center}
+
+
 \newpage
 
 \section{Comandi principali}
@@ -716,63 +796,90 @@ C:\SCUOLA\INFO LAB>
 %----------------------------------------------------------------------------------------
 \chapter{Documentazione comandi principali}
 
+\section{Premessa}
+
+\noindent
+I comandi descritti in questo capitolo sono tratti dalla documentazione ufficiale di Microsoft, consultabile direttamente dal Prompt dei comandi con il comando \texttt{help} (ad esempio \texttt{help cd}).
+
+\noindent
+Per scopi didattici i testi originali sono stati semplificati e, in alcuni punti, leggermente riadattati: sono state tralasciate le opzioni più specifiche o di uso raro, sono stati corretti alcuni refusi presenti nella traduzione italiana e il linguaggio è stato reso più chiaro. Sono stati tolti tutti gli esempi, lasciando quindi solo la sintassi del comando con la descrizione dei vari parametri.
+
+\noindent
+Per un elenco completo e aggiornato di tutti i parametri e delle opzioni di ciascun comando si rimanda quindi alla documentazione ufficiale.
+
+\section{Convenzioni utilizzate}
+
+\noindent
+Nella descrizione della sintassi dei comandi si adottano le seguenti convenzioni:
+
+\begin{itemize}
+    \item le parole scritte in maiuscolo, come \texttt{CD} o \texttt{DIR}, indicano il nome del comando. Il Prompt dei comandi non distingue tra maiuscole e minuscole, quindi \texttt{cd} e \texttt{CD} sono equivalenti;
+    \item le parti racchiuse tra parentesi quadre, come \texttt{[/D]}, sono \emph{facoltative} e possono essere omesse;
+    \item \texttt{[unità:]} indica la lettera di un'unità seguita dai due punti (ad esempio \texttt{C:});
+    \item \texttt{[percorso]} indica il percorso di una directory o di un file, relativo o assoluto;
+\end{itemize}
+
+\newpage
+
+\paragraph{EXIT}
+\input{sections/dos/helper/exit.tex}
+
+\paragraph{HELP}
+\input{sections/dos/helper/help.tex}
+
+\paragraph{CLS}
+\input{sections/dos/helper/cls.tex}
+
+\paragraph{DATE}
+\input{sections/dos/helper/date.tex}
+
+\paragraph{TIME}
+\input{sections/dos/helper/time.tex}
+
 \paragraph{CD}
 \input{sections/dos/helper/cd.tex}
 
+\newpage
 
+\paragraph{DIR}
+\input{sections/dos/helper/dir.tex}
 
-% CD     :   spostarsi da una directory all' altra
-% CD..   :   tornare indietro alla directory precedente
-% CD\    :   tornare alla directory principale
+\paragraph{TREE}
+\input{sections/dos/helper/tree.tex}
 
-% CLS : cancella lo schermo
+\paragraph{MD}
+\input{sections/dos/helper/md.tex}
 
-% DIR: Visualizza l'elenco di file e directory di una directory 
-% DIR /S : Mostra file della directory e delle relative sottodirectory
-% DIR /B : Mostra solamente il nome di file e directory escludendo tutte le altre informazioni
+\paragraph{RD}
+\input{sections/dos/helper/rd.tex}
 
-% DATE: Visualizza la data permettendo di impostarne una nuova
-% TIME: Visualizza l'orario permettendo di impostarne uno nuovo
-% DATE /T: Visualizza solamente la data
-% TIME /T: Visualizza solamente l'orario
+\paragraph{DEL}
+\input{sections/dos/helper/del.tex}
 
-% MD: crea una directory (può essere utilizzato anche il comando MKDIR)
-% RD: elimina una directory solo se è vuota (può essere utilizzato anche il comando RMDIR)
-% RD /S: elimina una directory e tutte le sue sottodirectory presenti in essa.(Chiede conferma di cancellazione)
-% RD /S /Q: elimina una directory e tutte le sue sottodirectory presenti in essa.(NON chiede conferma di cancellazione)
+\newpage
 
-% COPY: Copia uno o più presenti in una directory in un'altra directory
-% MOVE: Sposta uno o più presenti in una directory in un'altra directory
-% RENAME: Rinominare un file o una directory (può essere utilizzato anche il comando REN). Può essere utilizzato anche il comando MOVE
-% DEL: cancellare un file
+\paragraph{RENAME}
+\input{sections/dos/helper/rename.tex}
 
-% HELP "nome del comando" : visualizza la funzione del comando indicato e tutti i suoi attributi(può essere utilizzato anche "NOME DEL COMANDO"/?)
-% TREE: visualizza graficamente la struttura di una direcroty
+\paragraph{COPY}
+\input{sections/dos/helper/copy.tex}
 
-% TYPE: visualizza il contenuto di un file
-% MORE: visualizza il contenuto di un file 29 righe per volta
+\paragraph{MOVE}
+\input{sections/dos/helper/move.tex}
 
-% SORT: attende l'inserimento di stringhe per poi ordinarle (per terminare la digitazione : CTRL+Z e in seguito INVIO)
-% SORT "nomefile.est": ordina una file in modo alfabeticamente crescente 
-% SORT /R: ordina una file in modo alfabeticamente decrescente
+\paragraph{TYPE}
+\input{sections/dos/helper/type.tex}
 
-% FIND : ricerca di una stringa in un file: SINTASSI - FIND "stringa" FILE.TXT
+\paragraph{MORE}
+\input{sections/dos/helper/more.tex}
 
-% EXIT: Termina il programma CMD.EXE (interprete dei comandi).
+\newpage
 
+\paragraph{FIND}
+\input{sections/dos/helper/find.tex}
 
-% ***CARATTERI JOLLY***
-%  ? --> sostituisce un qualsiasi carattere
-%  * --> sostituisce una qualsiasi stringa
-
-
-% ***OPERATORI REINDIRIZZAMENTO INPUT/OUTPUT***
-
-%  > : operatore reindirizzamento output( es. dir > file.txt ----> l'output del comando dir viene inserito in file chiamato FILE.TXT)
-%  >> : operatore che inserisce l'output reindirizzato nella prima riga disponibile del file indicato
-%  <  : operatore reindirizzamento input ( condidera il file indicato come input per eserguire un comando : es. SORT < FILE.TXT  )
-
-
+\paragraph{SORT}
+\input{sections/dos/helper/sort.tex}
 
 %----------------------------------------------------------------------------------------
 %   CHAPTER 13
