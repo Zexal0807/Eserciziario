@@ -607,7 +607,7 @@ Le prime verisioni di DOS usavano nomi dei file con lunghezza massima di 8 carat
     \item / (slash)
     \item ? (punto di domanda)
     \item * (asterisco)
-    \item - (trattino)
+    \item : (due punti)
 \end{itemize}
 
 \vspace{0.5cm}
@@ -751,6 +751,106 @@ Il reindirizzamento permette di collegare questi canali a dei file invece che a 
     \end{tabular}
 \end{center}
 
+\subsubsection{Output su file}
+Con l'operatore \texttt{>} il risultato di un comando viene scritto in un file. Se il file non esiste viene creato, se esiste il suo contenuto precedente viene \textbf{sovrascritto}.
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B > elenco.txt
+
+C:\SCUOLA>TYPE elenco.txt
+appunti.txt
+esercizi.pdf
+foto.jpg
+\end{dosbox}
+
+\noindent
+Con l'operatore \texttt{>}\texttt{>} il risultato viene invece \textbf{aggiunto} in fondo al file, senza cancellarne il contenuto.
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B > elenco.txt
+C:\SCUOLA>ECHO Elenco dei file >> elenco.txt
+C:\SCUOLA>DIR /B >> elenco.txt
+C:\SCUOLA>TYPE elenco.txt
+appunti.txt
+esercizi.pdf
+foto.jpg
+Elenco dei file
+appunti.txt
+esercizi.pdf
+foto.jpg
+\end{dosbox}
+
+\noindent
+Eseguendo il primo comando con \texttt{>} il file \texttt{elenco.txt} viene creato con l'elenco dei file, i successivi comandi vanno ad aggiungere contenuti.
+
+\newpage
+
+\subsubsection{Input da file}
+Con l'operatore \texttt{<} un comando che normalmente legge dalla tastiera legge invece il testo da un file.
+
+\begin{dosbox}
+C:\SCUOLA>SORT < nomi.txt
+Bianchi
+Neri
+Rossi
+Verdi
+
+C:\SCUOLA>SORT < nomi.txt > nomi_ordinati.txt
+\end{dosbox}
+
+\noindent
+Il reindirizzamento di input e di output possono essere usati insieme: nell'ultimo esempio \emph{SORT} legge le righe da \texttt{nomi.txt}, le ordina e scrive il risultato in \texttt{nomi\_ordinati.txt}, senza mostrare nulla a video.
+
+
+\subsubsection{Reindirizzamento degli errori}
+I messaggi di errore viaggiano su un canale separato rispetto all'output normale, quindi l'operatore \texttt{>} non li cattura. Per salvarli in un file si usa \texttt{2>} (sovrascrive) oppure \texttt{2>}\texttt{>} (aggiunge in fondo).
+
+\noindent
+Il numero \texttt{2} che precede l'operatore di redirezione non è casuale: è il \emph{file descriptor} dello standard error. In un sistema Unix ogni processo dispone, fin dall'avvio, di tre canali di comunicazione, ciascuno identificato da un numero intero:
+\begin{itemize}
+    \item \texttt{0} --- \texttt{stdin}, lo standard input (di solito la tastiera);
+    \item \texttt{1} --- \texttt{stdout}, lo standard output (di solito il terminale);
+    \item \texttt{2} --- \texttt{stderr}, lo standard error (anch'esso il terminale).
+\end{itemize}
+
+\begin{dosbox}
+C:\SCUOLA>COPY inesistente.txt D:\INFO 2> errori.txt
+
+C:\SCUOLA>TYPE errori.txt
+Impossibile trovare il file specificato.
+\end{dosbox}
+
+\newpage
+
+
+\section{Pipeline}
+La pipeline (o \emph{pipe}) si realizza con il simbolo \texttt{|} e collega due comandi: l'output del comando a sinistra, invece di essere mostrato a video, viene passato come input al comando a destra. In questo modo è possibile combinare comandi semplici per ottenere operazioni più complesse.
+
+\noindent
+Posso quindi mostrare l'elenco in ordine inverso dei file in una cartella
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B | SORT /R
+foto.jpg
+esercizi.pdf
+appunti.txt
+\end{dosbox}
+
+\noindent
+Oppure posso cercare i file che contengono .txt nel nome
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B | FIND ".txt"
+appunti.txt
+\end{dosbox}
+
+\noindent
+È possibile collegare più di due comandi, in questo caso ognuno riceve l'output di quello precedente.
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B | FIND /I ".pdf" | SORT
+esercizi.pdf
+\end{dosbox}
 
 \newpage
 
@@ -769,7 +869,7 @@ Il reindirizzamento permette di collegare questi canali a dei file invece che a 
 \input{sections/dos/commands/md.tex}
 
 \subsection{Creazione di file}
-\input{sections/dos/commands/echo.tex}
+\input{sections/dos/commands/type.tex}
 
 \subsection{Copia di file}
 \input{sections/dos/commands/copy.tex}
