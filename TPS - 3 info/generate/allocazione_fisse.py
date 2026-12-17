@@ -281,6 +281,8 @@ for es in esercizi_partizioni:
         print("\\solution")
         print("")
         for alg in ALGORITMI:
+            print("\\textbf{" + alg + "}")
+            print("")
             print(generateLatex(parametri_soluzione(es[1], alg)) + "\n")
 
     print("""\\end{esercizio}

@@ -65,9 +65,8 @@ for es in esercizi:
     if args.soluzioni:
         print("\\solution")
         print("")
-        for alg in ALGORITMI:
-            # TODO: Implement algs
-            print(generateLatex(es[1] + ",S;" + es[2]) + "\n")
+        for alg in ALGORITMI:             
+            print(generateLatex(alg + "," + frame + ",S;" + es[2]) + "\n")
 
     print("""\\end{esercizio}
 """)
