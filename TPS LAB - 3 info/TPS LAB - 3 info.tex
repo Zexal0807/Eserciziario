@@ -1,0 +1,1437 @@
+\documentclass[11pt,fleqn]{book}
+
+\input{../structure.tex}
+
+\input{./libraries.tex}
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\begingroup
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+    \coordinate [below=12cm] (midpoint) at (current page.north);
+    \node at (current page.north west){
+        \begin{tikzpicture}[remember picture,overlay]
+            \node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=\paperwidth]{libro.png}};
+            \draw[anchor=north] (midpoint) node [fill=mainColor!30!white,fill opacity=0.9,text opacity=1,inner sep=1cm]{
+                \Huge\centering\bfseries\sffamily\parbox[c][][t]{\paperwidth}
+                {
+                    \centering 
+                    {
+                        \Huge 
+                        \ifsoluzioni
+                            Soluzioni
+                        \fi
+                        Eserciziario
+                    }
+                    \\[15pt]
+                    {\Huge TPS}
+                    \\[15pt]
+                    {\Large Classe III - informatica}
+                    \\[20pt] 
+                    {\huge Prof. Gallina Roberto}
+                }
+            };
+        \end{tikzpicture}
+    };
+    \end{tikzpicture}
+    \vfill
+\endgroup
+
+%----------------------------------------------------------------------------------------
+%	COPYRIGHT PAGE
+%----------------------------------------------------------------------------------------
+
+\input{../copyright.tex}
+
+%----------------------------------------------------------------------------------------
+%	TABLE OF CONTENTS
+%----------------------------------------------------------------------------------------
+
+% \chapterimage{libro.jpg}
+
+\pagestyle{empty}
+
+\tableofcontents
+
+\pagestyle{fancy}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	PART 1
+%----------------------------------------------------------------------------------------
+
+\part{MS-DOS}
+
+%----------------------------------------------------------------------------------------
+%   CHAPTER 1
+%----------------------------------------------------------------------------------------
+
+\chapter{Comandi principali di MS-DOS}
+
+\section{Volumi e lettere di unità}
+
+Un \textbf{volume} è un'area di memorizzazione (floppy, partizione di un disco rigido, ecc.) con un proprio file system. Ogni volume è identificato da una \textbf{lettera di unità} seguita da due punti. 
+
+\noindent
+Le lettere \texttt{A:} e \texttt{B:} erano assegnate ai floppy disk, mentre \texttt{C:} era di norma la prima partizione del disco rigido, a oggi è rimasto solo quest'ultimo. A tutte le successive unità di memorizzazzione collegate viene assegnata automaticamente una lettere in sequenza.
+
+\noindent
+Ogni volume è un albero di file indipendente dagli altri: a differenza di
+Unix, che ha un'unica radice \texttt{/}, in DOS esiste una radice
+per ogni unità.
+
+\begin{center}
+\begin{tikzpicture}[
+  vol/.style={draw, rounded corners, minimum width=2.4cm, minimum height=1.1cm,
+              align=center, fill=blue!10},
+  pc/.style={draw, thick, minimum width=3cm, minimum height=1cm, fill=gray!15}]
+  \node[pc] (pc) {Computer};
+  \node[vol, below left=1.2cm and 1.2cm of pc]  (a) {\texttt{A:}\\floppy 3,5"};
+  \node[vol, below=1.2cm of pc]                 (c) {\texttt{C:}\\disco rigido};
+  \node[vol, below right=1.2cm and 1.2cm of pc] (d) {\texttt{D:}\\seconda unità};
+  \draw[-{Stealth}] (pc) -- (a);
+  \draw[-{Stealth}] (pc) -- (c);
+  \draw[-{Stealth}] (pc) -- (d);
+\end{tikzpicture}
+\end{center}
+
+Per passare da un'unità all'altra basta digitare la sua lettera seguita dai due punti
+
+\begin{dosbox}
+C:\>A:
+A:\>C:
+C:\>
+\end{dosbox}
+
+\section{File e root}
+
+Le prime verisioni di DOS usavano nomi dei file con lunghezza massima di 8 caratteri e massimo 3 caratteri per l'estensione del file. Alcuni caratteri erano (e sono ancora oggi) vietati questo perchè servivano per alcuni comandi:
+
+\begin{itemize}
+    \item < (minore)
+    \item > (maggiore)
+    \item | (pipeline)
+    \item \textbackslash\ (backslash)
+    \item / (slash)
+    \item ? (punto di domanda)
+    \item * (asterisco)
+    \item : (due punti)
+\end{itemize}
+
+\vspace{0.5cm}
+\noindent
+La \emph{root} (radice) è il livello più alto di un'unità, partendo dalla root è possibile, diramandosi ad albero, raggiungere tutti i file e cartelle presenti nell'unità.
+\noindent
+Il simbolo della root è \textbackslash\ (backslash), tale simbolo è comparso la prima volta nel 1983, quando furono introdotte le sottodirectory, i sistemi Unix usando / (slash) come root, Microsoft avrebbo voluto seguire questo standard ma IBM si oppose, per questo motivo, in DOS viene usato il backslash come root e separatore di direcotry mentre e lo slash per le opzioni dei comandi (mentre in Unix si usa il trattino).
+
+\vspace{0.5cm}
+\noindent
+Spesso troviamo il simbolo della root  affianco alla lettere dell'unità a simboleggiare che ci troviamo nella root di tale unità.
+
+\emph{Es. \texttt{C:\textbackslash}}
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\ttfamily\small, level distance=1.2cm,
+  level 1/.style={sibling distance=3.4cm},
+  level 2/.style={sibling distance=2.2cm},
+  root/.style={draw, fill=red!15, rounded corners},
+  dir/.style={draw, fill=yellow!25, rounded corners},
+  file/.style={draw, fill=white}]
+  \node[root] {C:\textbackslash\ (root)}
+    child { node[dir] {DOS}
+      child { node[file] {FORMAT.COM} }
+      child { node[file] {EDIT.COM} } }
+    child { node[dir] {SCUOLA}
+      child { node[dir] {INFO}
+        child { node[file] {TEMA.TXT} } } }
+    child { node[file] {COMMAND.COM} };
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Se guardiamo l'elenco dei file i cartelle presenti in una direcotory (con il comando DIR).
+
+\begin{dosbox}
+C:\SCUOLA\INFO>DIR
+ Directory di C:\SCUOLA\INFO
+
+.            <DIR>      10-12-93   9:00
+..           <DIR>      10-12-93   9:00
+TEMA     TXT       2048 10-12-93   9:05
+\end{dosbox}
+
+\noindent
+Notiamo che all'interno di ogni directory sono sempre presenti due sottodirectory speciali:
+
+\begin{itemize}
+    \item \texttt{.} (\emph{punto}) indica la directory \textbf{corrente};
+    \item \texttt{..} (\emph{punto punto}) indica la directory \textbf{padre}, cioè quella che contiene la directory corrente.
+\end{itemize}
+
+\noindent
+Queste servono come scorciatoie per muoversi nell'albero senza scrivere il percorso completo. La radice non ha un padre, quindi \texttt{CD ..} in \texttt{C:\textbackslash} non ha effetto.
+
+\section{Gestione degli spazi}
+Gli spazi sia nei nomi dei file che nei nomi delle directory sono particolarmente ostici da gestire, in quanto uno spazio in DOS significa la fine di un comando e l'inizo del successivo; è quindi sempre meglio evitare di usarli, se ciò non fosse possibile è necessario mettere tutto il percorso tra doppi apici
+
+\begin{dosbox}
+C:\SCUOLA>CD "INFO LAB"
+C:\SCUOLA\INFO LAB>
+\end{dosbox}
+
+
+\section{Caratteri jolly}
+I caratteri jolly permettono di indicare più file con un unico nome, sostituendo una parte del nome con un carattere speciale:
+
+\begin{itemize}
+    \item \texttt{*} sostituisce una qualsiasi sequenza di caratteri (anche vuota);
+    \item \texttt{?} sostituisce un singolo carattere.
+\end{itemize}
+
+\noindent
+Supponiamo di avere una directory che contenga i file:
+
+\begin{itemize}
+    \item \texttt{appunti.txt}
+    \item \texttt{relazione1.txt}
+    \item \texttt{relazione2.txt}
+    \item \texttt{relazione10.txt}
+    \item \texttt{esercizi.pdf}
+    \item \texttt{foto.jpg}
+\end{itemize}
+
+\begin{dosbox}
+C:\SCUOLA>DIR *.txt /B
+appunti.txt
+relazione1.txt
+relazione10.txt
+relazione2.txt
+\end{dosbox}
+
+\begin{dosbox}
+C:\SCUOLA>DIR relazione?.txt /B
+relazione1.txt
+relazione2.txt
+\end{dosbox}
+
+\begin{dosbox}
+C:\SCUOLA>DIR relazione*.txt /B
+relazione1.txt
+relazione10.txt
+relazione2.txt
+\end{dosbox}
+
+\noindent
+I caratteri jolly possono essere usati con tutti i comandi che operano sui file, come \emph{DEL}, \emph{COPY}, \emph{MOVE} e \emph{REN}.
+
+\newpage
+
+\section{Reindirizzamento di input e output}
+Ogni comando comunica con l'esterno attraverso tre canali standard, identificati da un numero:
+
+\begin{center}
+    \begin{tabular}{|c|l|l|}
+        \hline
+        \textbf{Numero} & \textbf{Nome} & \textbf{Funzione} \\
+        \hline
+        0 & \emph{stdin} (standard input) & dati in ingresso, normalmente la tastiera \\
+        1 & \emph{stdout} (standard output) & risultato del comando, normalmente il video \\
+        2 & \emph{stderr} (standard error) & messaggi di errore, normalmente il video \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\noindent
+Il reindirizzamento permette di collegare questi canali a dei file invece che a tastiera e video. Per fare ciò si usano i simboli \texttt{>} e \texttt{<}; ecco la lista completa:
+
+\begin{center}
+    \begin{tabular}{|c|l|}
+        \hline
+        \textbf{Operatore} & \textbf{Significato} \\
+        \hline
+        \texttt{>} & output su file, sovrascrive il contenuto \\
+        \texttt{>}\texttt{>} & output su file, aggiunge in fondo (\emph{append}) \\
+        \texttt{<} & input letto da file \\
+        \texttt{2>} & errori su file, sovrascrive il contenuto \\
+        \texttt{2}\texttt{>}\texttt{>} & errori su file, aggiunge in fondo \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\subsubsection{Output su file}
+Con l'operatore \texttt{>} il risultato di un comando viene scritto in un file. Se il file non esiste viene creato, se esiste il suo contenuto precedente viene \textbf{sovrascritto}.
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B > elenco.txt
+
+C:\SCUOLA>TYPE elenco.txt
+appunti.txt
+esercizi.pdf
+foto.jpg
+\end{dosbox}
+
+\noindent
+Con l'operatore \texttt{>}\texttt{>} il risultato viene invece \textbf{aggiunto} in fondo al file, senza cancellarne il contenuto.
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B > elenco.txt
+C:\SCUOLA>ECHO Elenco dei file >> elenco.txt
+C:\SCUOLA>DIR /B >> elenco.txt
+C:\SCUOLA>TYPE elenco.txt
+appunti.txt
+esercizi.pdf
+foto.jpg
+Elenco dei file
+appunti.txt
+esercizi.pdf
+foto.jpg
+\end{dosbox}
+
+\noindent
+Eseguendo il primo comando con \texttt{>} il file \texttt{elenco.txt} viene creato con l'elenco dei file, i successivi comandi vanno ad aggiungere contenuti.
+
+\newpage
+
+\subsubsection{Input da file}
+Con l'operatore \texttt{<} un comando che normalmente legge dalla tastiera legge invece il testo da un file.
+
+\begin{dosbox}
+C:\SCUOLA>SORT < nomi.txt
+Bianchi
+Neri
+Rossi
+Verdi
+
+C:\SCUOLA>SORT < nomi.txt > nomi_ordinati.txt
+\end{dosbox}
+
+\noindent
+Il reindirizzamento di input e di output possono essere usati insieme: nell'ultimo esempio \emph{SORT} legge le righe da \texttt{nomi.txt}, le ordina e scrive il risultato in \texttt{nomi\_ordinati.txt}, senza mostrare nulla a video.
+
+
+\subsubsection{Reindirizzamento degli errori}
+I messaggi di errore viaggiano su un canale separato rispetto all'output normale, quindi l'operatore \texttt{>} non li cattura. Per salvarli in un file si usa \texttt{2>} (sovrascrive) oppure \texttt{2>}\texttt{>} (aggiunge in fondo).
+
+\noindent
+Il numero \texttt{2} che precede l'operatore di redirezione non è casuale: è il \emph{file descriptor} dello standard error. In un sistema Unix ogni processo dispone, fin dall'avvio, di tre canali di comunicazione, ciascuno identificato da un numero intero:
+\begin{itemize}
+    \item \texttt{0} --- \texttt{stdin}, lo standard input (di solito la tastiera);
+    \item \texttt{1} --- \texttt{stdout}, lo standard output (di solito il terminale);
+    \item \texttt{2} --- \texttt{stderr}, lo standard error (anch'esso il terminale).
+\end{itemize}
+
+\begin{dosbox}
+C:\SCUOLA>COPY inesistente.txt D:\INFO 2> errori.txt
+
+C:\SCUOLA>TYPE errori.txt
+Impossibile trovare il file specificato.
+\end{dosbox}
+
+\newpage
+
+
+\section{Pipeline}
+La pipeline (o \emph{pipe}) si realizza con il simbolo \texttt{|} e collega due comandi: l'output del comando a sinistra, invece di essere mostrato a video, viene passato come input al comando a destra. In questo modo è possibile combinare comandi semplici per ottenere operazioni più complesse.
+
+\noindent
+Posso quindi mostrare l'elenco in ordine inverso dei file in una cartella
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B | SORT /R
+foto.jpg
+esercizi.pdf
+appunti.txt
+\end{dosbox}
+
+\noindent
+Oppure posso cercare i file che contengono .txt nel nome
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B | FIND ".txt"
+appunti.txt
+\end{dosbox}
+
+\noindent
+È possibile collegare più di due comandi, in questo caso ognuno riceve l'output di quello precedente.
+
+\begin{dosbox}
+C:\SCUOLA>DIR /B | FIND /I ".pdf" | SORT
+esercizi.pdf
+\end{dosbox}
+
+\newpage
+
+\section{Comandi principali}
+
+\subsection{Pulizia dello schermo}
+\input{sections/dos/commands/cls.tex}
+
+\subsection{Spostamento tra le directory}
+\input{sections/dos/commands/cd.tex}
+
+\subsection{Elenco file e directory}
+\input{sections/dos/commands/dir.tex}
+
+\subsection{Creazione di directory}
+\input{sections/dos/commands/md.tex}
+
+\subsection{Creazione di file}
+\input{sections/dos/commands/type.tex}
+
+\subsection{Copia di file}
+\input{sections/dos/commands/copy.tex}
+
+\subsection{Rinominare file e directory}
+\input{sections/dos/commands/ren_move.tex}
+
+\subsection{Eliminazione di file e directory}
+\input{sections/dos/commands/del_rd.tex}
+
+\subsection{Ricerca di testo}
+\input{sections/dos/commands/find.tex}
+
+\subsection{Ordinamento}
+\input{sections/dos/commands/sort.tex}
+
+\newpage
+
+\section{Esercizi su MS-DOS}
+
+
+%----------------------------------------------------------------------------------------
+%   CHAPTER 2
+%----------------------------------------------------------------------------------------
+\chapter{Documentazione comandi principali}
+
+\section{Premessa}
+
+\noindent
+I comandi descritti in questo capitolo sono tratti dalla documentazione ufficiale di Microsoft, consultabile direttamente dal Prompt dei comandi con il comando \texttt{help} (ad esempio \texttt{help cd}).
+
+\noindent
+Per scopi didattici i testi originali sono stati semplificati e, in alcuni punti, leggermente riadattati: sono state tralasciate le opzioni più specifiche o di uso raro, sono stati corretti alcuni refusi presenti nella traduzione italiana e il linguaggio è stato reso più chiaro. Sono stati tolti tutti gli esempi, lasciando quindi solo la sintassi del comando con la descrizione dei vari parametri.
+
+\noindent
+Per un elenco completo e aggiornato di tutti i parametri e delle opzioni di ciascun comando si rimanda quindi alla documentazione ufficiale.
+
+\section{Convenzioni utilizzate}
+
+\noindent
+Nella descrizione della sintassi dei comandi si adottano le seguenti convenzioni:
+
+\begin{itemize}
+    \item le parole scritte in maiuscolo, come \texttt{CD} o \texttt{DIR}, indicano il nome del comando. Il Prompt dei comandi non distingue tra maiuscole e minuscole, quindi \texttt{cd} e \texttt{CD} sono equivalenti;
+    \item le parti racchiuse tra parentesi quadre, come \texttt{[/D]}, sono \emph{facoltative} e possono essere omesse;
+    \item \texttt{[unità:]} indica la lettera di un'unità seguita dai due punti (ad esempio \texttt{C:});
+    \item \texttt{[percorso]} indica il percorso di una directory o di un file, relativo o assoluto;
+\end{itemize}
+
+\newpage
+
+\paragraph{EXIT}
+\input{sections/dos/helper/exit.tex}
+
+\paragraph{HELP}
+\input{sections/dos/helper/help.tex}
+
+\paragraph{CLS}
+\input{sections/dos/helper/cls.tex}
+
+\paragraph{DATE}
+\input{sections/dos/helper/date.tex}
+
+\paragraph{TIME}
+\input{sections/dos/helper/time.tex}
+
+\paragraph{CD}
+\input{sections/dos/helper/cd.tex}
+
+\newpage
+
+\paragraph{DIR}
+\input{sections/dos/helper/dir.tex}
+
+\paragraph{TREE}
+\input{sections/dos/helper/tree.tex}
+
+\paragraph{MD}
+\input{sections/dos/helper/md.tex}
+
+\paragraph{RD}
+\input{sections/dos/helper/rd.tex}
+
+\paragraph{DEL}
+\input{sections/dos/helper/del.tex}
+
+\newpage
+
+\paragraph{RENAME}
+\input{sections/dos/helper/rename.tex}
+
+\paragraph{COPY}
+\input{sections/dos/helper/copy.tex}
+
+\paragraph{MOVE}
+\input{sections/dos/helper/move.tex}
+
+\paragraph{TYPE}
+\input{sections/dos/helper/type.tex}
+
+\paragraph{MORE}
+\input{sections/dos/helper/more.tex}
+
+\newpage
+
+\paragraph{FIND}
+\input{sections/dos/helper/find.tex}
+
+\paragraph{SORT}
+\input{sections/dos/helper/sort.tex}
+
+%----------------------------------------------------------------------------------------
+%   CHAPTER 3
+%----------------------------------------------------------------------------------------
+\chapter{File batch}
+
+\section{Cosa sono i file batch}
+
+Un \emph{file batch} (in italiano, \emph{file a lotti}) è un normale file di testo che contiene una sequenza di comandi del sistema operativo. In Windows i file batch hanno estensione \emph{.BAT} e servono ad automatizzare operazioni ripetitive: copie di file, avvio di programmi in sequenza, configurazione dell'ambiente, procedure di backup e così via.
+
+\noindent
+Quando lo si esegue, l'interprete dei comandi legge il file riga per riga ed esegue ogni comando come se fosse stato digitato dalla tastiera; questo significa che un errore blocca completamente l'esecuzione.
+
+
+\section{Come si crea un file batch}
+
+Per creare un file batch è sufficiente un qualsiasi editor di testo semplice, ad esempio Blocco Note; mentre per eseguirlo è sufficente richiamarlo dal prompt dei comandi.
+
+\subsection{Il primo script}
+
+\begin{batchcode}
+@ECHO OFF
+REM Questo e' un commento: non viene eseguito
+CLS
+ECHO Ciao, mondo!
+PAUSE
+\end{batchcode}
+
+
+% 83
+% Analizziamo le righe una per una.
+% 84
+
+% 85
+% \begin{itemize}
+% 86
+%   \item \lstinline|@ECHO OFF| disattiva la visualizzazione dei comandi mentre
+% 87
+%         vengono eseguiti. La chiocciola \lstinline|@| impedisce che venga
+% 88
+%         mostrata anche la riga stessa.
+% 89
+%   \item \lstinline|REM| introduce un commento. In alternativa si può usare
+% 90
+%         \lstinline|::|, che è però un'abitudine delle versioni più recenti.
+% 91
+%   \item \lstinline|CLS| cancella lo schermo.
+% 92
+%   \item \lstinline|ECHO testo| stampa il testo a video.
+% 93
+%   \item \lstinline|PAUSE| mostra il messaggio \emph{``Premere un tasto per
+% 94
+%         continuare''} e attende la pressione di un tasto.
+% 95
+% \end{itemize}
+% 96
+
+% 97
+% \section{Parametri della riga di comando}
+% 98
+
+% 99
+% Uno script può ricevere fino a nove parametri, a cui si accede tramite i
+% 100
+% \emph{parametri sostituibili} \lstinline|%1|, \dots, \lstinline|%9|.
+% 101
+% Il parametro \lstinline|%0| contiene il nome dello script stesso.
+% 102
+
+% 103
+% \begin{lstlisting}[caption={Uso dei parametri},label={lst:param}]
+% 104
+% @ECHO OFF
+% 105
+% ECHO Nome dello script: %0
+% 106
+% ECHO Primo parametro:   %1
+% 107
+% ECHO Secondo parametro: %2
+% 108
+% \end{lstlisting}
+% 109
+
+% 110
+% Chiamando \lstinline|PARAM.BAT alfa beta| si ottiene \lstinline|alfa| al posto
+% 111
+% di \lstinline|%1| e \lstinline|beta| al posto di \lstinline|%2|.
+% 112
+
+% 113
+% Per superare il limite dei nove parametri si usa il comando
+% 114
+% \lstinline|SHIFT|, che fa ``scorrere'' i parametri di una posizione: \lstinline|%2|
+% 115
+% diventa \lstinline|%1|, \lstinline|%3| diventa \lstinline|%2| e così via.
+% 116
+
+% 117
+% \section{Variabili d'ambiente}
+% 118
+
+% 119
+% Le variabili si definiscono con \lstinline|SET| e si leggono racchiudendone il
+% 120
+% nome tra due segni di percentuale.
+% 121
+
+% 122
+% \begin{lstlisting}[caption={Variabili d'ambiente},label={lst:set}]
+% 123
+% SET NOME=Mario
+% 124
+% ECHO Ciao %NOME%
+% 125
+% SET NOME=
+% 126
+% \end{lstlisting}
+% 127
+
+% 128
+% L'ultima riga, \lstinline|SET NOME=| senza valore, \emph{elimina} la variabile.
+% 129
+
+% 130
+% \paragraph{Attenzione.}
+% 131
+% In MS-DOS non esiste \lstinline|SETLOCAL|: le variabili create da uno script
+% 132
+% restano nell'ambiente anche dopo la sua conclusione, occupando memoria
+% 133
+% (l'ambiente ha dimensione limitata). È quindi buona norma ripulirle
+% 134
+% esplicitamente a fine script. Vedremo nella
+% 135
+% sezione~\ref{sec:unica-uscita} come l'unica uscita renda questa operazione
+% 136
+% semplice e affidabile.
+% 137
+
+% 138
+% \section{Condizioni: il comando IF}
+% 139
+
+% 140
+% Il comando \lstinline|IF| esegue un comando solo se una condizione è vera.
+% 141
+% Esistono tre forme fondamentali.
+% 142
+
+% 143
+% \begin{table}[ht]
+% 144
+% \centering
+% 145
+% \begin{tabular}{@{}ll@{}}
+% 146
+% \toprule
+% 147
+% \textbf{Forma} & \textbf{Significato} \\
+% 148
+% \midrule
+% 149
+% \lstinline|IF "%1"=="" comando|        & il parametro è vuoto \\
+% 150
+% \lstinline|IF EXIST file comando|      & il file esiste \\
+% 151
+% \lstinline|IF ERRORLEVEL n comando|    & il codice di uscita è $\geq n$ \\
+% 152
+% \bottomrule
+% 153
+% \end{tabular}
+% 154
+% \caption{Le tre forme principali di \lstinline|IF|.}
+% 155
+% \label{tab:if}
+% 156
+% \end{table}
+% 157
+
+% 158
+% Ciascuna forma può essere negata anteponendo \lstinline|NOT| alla condizione.
+% 159
+
+% 160
+% \paragraph{Perché le virgolette?}
+% 161
+% Se \lstinline|%1| è vuoto, la scrittura \lstinline|IF %1==x| diventerebbe
+% 162
+% \lstinline|IF ==x|, che è un errore di sintassi. Racchiudendo il parametro tra
+% 163
+% virgolette il confronto resta valido anche con parametro assente.
+% 164
+
+% 165
+% \paragraph{Una trappola di ERRORLEVEL.}
+% 166
+% \lstinline|IF ERRORLEVEL 2| non significa ``il codice è uguale a 2'' ma
+% 167
+% ``il codice è \emph{maggiore o uguale} a 2''. Per distinguere più valori
+% 168
+% bisogna quindi testarli in ordine \emph{decrescente}:
+% 169
+
+% 170
+% \begin{lstlisting}[caption={Test di ERRORLEVEL in ordine decrescente},label={lst:errlev}]
+% 171
+% XCOPY A:\*.* C:\COPIA /S
+% 172
+% IF ERRORLEVEL 4 GOTO ERRMEM
+% 173
+% IF ERRORLEVEL 2 GOTO ERRUTE
+% 174
+% IF ERRORLEVEL 1 GOTO ERRFILE
+% 175
+% ECHO Copia riuscita.
+% 176
+% \end{lstlisting}
+% 177
+
+% 178
+% \section{Etichette e salti: LABEL e GOTO}
+% 179
+
+% 180
+% Un'\emph{etichetta} (\emph{label}) è una riga che inizia con i due punti:
+% 181
+% \begin{lstlisting}
+% 182
+% :NOMEETICHETTA
+% 183
+% \end{lstlisting}
+% 184
+% Il comando \lstinline|GOTO NOMEETICHETTA| trasferisce l'esecuzione alla riga
+% 185
+% che segue l'etichetta. Nel comando \lstinline|GOTO| i due punti \emph{non} si
+% 186
+% scrivono.
+% 187
+
+% 188
+% \begin{lstlisting}[caption={Un ciclo elementare con GOTO},label={lst:goto}]
+% 189
+% @ECHO OFF
+% 190
+% :RIPETI
+% 191
+% ECHO Premi CTRL+C per fermarti
+% 192
+% PAUSE > NUL
+% 193
+% GOTO RIPETI
+% 194
+% \end{lstlisting}
+% 195
+
+% 196
+% \paragraph{Regole sui nomi delle etichette.}
+% 197
+% In MS-DOS sono significativi solo i \textbf{primi otto caratteri} del nome:
+% 198
+% \lstinline|:ERRORE1| e \lstinline|:ERRORE2| sono considerate la stessa
+% 199
+% etichetta se superano gli otto caratteri e differiscono oltre l'ottavo
+% 200
+% (ad esempio \lstinline|:ERRCOPIA1| ed \lstinline|:ERRCOPIA2|). Il maiuscolo e
+% 201
+% il minuscolo sono equivalenti.
+% 202
+
+% 203
+% Se l'etichetta non esiste, l'interprete segnala l'errore
+% 204
+% \emph{``Etichetta non trovata''} e termina lo script.
+% 205
+
+% 206
+% \section{Cicli con FOR}
+% 207
+
+% 208
+% Il comando \lstinline|FOR| ripete un comando per ciascun elemento di un
+% 209
+% insieme. All'interno di un file batch la variabile del ciclo si scrive con
+% 210
+% \emph{due} segni di percentuale; sulla riga di comando ne basta uno.
+% 211
+
+% 212
+% \begin{lstlisting}[caption={Elenco dei file di testo},label={lst:for}]
+% 213
+% FOR %%F IN (*.TXT) DO ECHO Trovato: %%F
+% 214
+% \end{lstlisting}
+% 215
+
+% 216
+% \paragraph{FOR e GOTO non vanno d'accordo.}
+% 217
+% Un \lstinline|GOTO| eseguito all'interno del corpo di un \lstinline|FOR|
+% 218
+% interrompe il ciclo in modo non sempre prevedibile. Per questo motivo, se
+% 219
+% occorre segnalare un errore dentro un \lstinline|FOR|, conviene impostare una
+% 220
+% variabile di stato e controllarla \emph{dopo} il ciclo.
+% 221
+
+% 222
+% \section{Redirezione e pipe}
+% 223
+
+% 224
+% I caratteri speciali di redirezione funzionano anche negli script:
+% 225
+
+% 226
+% \begin{table}[ht]
+% 227
+% \centering
+% 228
+% \begin{tabular}{@{}ll@{}}
+% 229
+% \toprule
+% 230
+% \textbf{Operatore} & \textbf{Effetto} \\
+% 231
+% \midrule
+% 232
+% \lstinline|>|  & invia l'output a un file (lo sovrascrive) \\
+% 233
+% \lstinline|>>| & accoda l'output a un file \\
+% 234
+% \lstinline|<|  & legge l'input da un file \\
+% 235
+% \lstinline|!|!|  & collega l'output di un comando all'input del successivo \\
+% 236
+% \bottomrule
+% 237
+% \end{tabular}
+% 238
+% \caption{Operatori di redirezione.}
+% 239
+% \label{tab:redir}
+% 240
+% \end{table}
+% 241
+
+% 242
+% Il dispositivo speciale \lstinline|NUL| scarta tutto ciò che riceve:
+% 243
+% \lstinline|COPY A.TXT B.TXT > NUL| esegue la copia senza mostrare il messaggio
+% 244
+% di conferma.
+% 245
+
+% 246
+% \section{Richiamare altri script: CALL}
+% 247
+
+% 248
+% Se da uno script si digita semplicemente il nome di un altro file batch, il
+% 249
+% controllo passa al secondo script e \emph{non ritorna} al primo. Per eseguire un
+% 250
+% altro batch e poi proseguire si usa \lstinline|CALL|:
+% 251
+
+% 252
+% \begin{lstlisting}[caption={Uso di CALL},label={lst:call}]
+% 253
+% CALL PREPARA.BAT
+% 254
+% ECHO Preparazione terminata, si prosegue.
+% 255
+% \end{lstlisting}
+% 256
+
+% 257
+% % ==========================================================
+% 258
+% \section{Il principio dell'unica uscita}
+% 259
+% \label{sec:unica-uscita}
+% 260
+
+% 261
+% \subsection{Il problema}
+% 262
+
+% 263
+% Nei programmi scritti in linguaggi strutturati si raccomanda che ogni
+% 264
+% procedura abbia un solo punto di ritorno. Lo stesso principio si applica con
+% 265
+% profitto ai file batch. Uno script con più uscite sparse è fatto così:
+% 266
+
+% 267
+% \begin{lstlisting}[caption={Stile da evitare: uscite multiple},label={lst:male}]
+% 268
+% @ECHO OFF
+% 269
+% SET TMP1=C:\TEMP\LAVORO.TMP
+% 270
+% IF "%1"=="" EXIT
+% 271
+% IF NOT EXIST %1 EXIT
+% 272
+% COPY %1 %TMP1%
+% 273
+% IF ERRORLEVEL 1 EXIT
+% 274
+% DEL %TMP1%
+% 275
+% EXIT
+% 276
+% \end{lstlisting}
+% 277
+
+% 278
+% I difetti sono evidenti:
+% 279
+% \begin{itemize}
+% 280
+%   \item se lo script termina dopo l'errore alla riga~6, il file temporaneo
+% 281
+%         resta sul disco e la variabile \lstinline|TMP1| resta in memoria;
+% 282
+%   \item la pulizia finale va ricopiata in ogni punto di uscita, e prima o poi
+% 283
+%         se ne dimentica uno;
+% 284
+%   \item per capire come termina lo script bisogna leggerlo tutto.
+% 285
+% \end{itemize}
+% 286
+
+% 287
+% \subsection{La soluzione: un'etichetta di fine}
+% 288
+
+% 289
+% La regola è semplice:
+% 290
+
+% 291
+% \begin{quote}
+% 292
+% \emph{Lo script ha un'unica riga che lo termina, collocata sotto l'etichetta
+% 293
+% \lstinline|:FINE|, e ogni percorso di esecuzione, regolare o d'errore,
+% 294
+% vi arriva tramite \lstinline|GOTO FINE|.}
+% 295
+% \end{quote}
+% 296
+
+% 297
+% Lo schema generale è il seguente:
+% 298
+
+% 299
+% \begin{lstlisting}[caption={Schema generale con unica uscita},label={lst:schema}]
+% 300
+% @ECHO OFF
+% 301
+% REM ---- 1. Inizializzazione ----
+% 302
+% SET ESITO=0
+% 303
+
+% 304
+% REM ---- 2. Controlli sui parametri ----
+% 305
+% IF "%1"=="" GOTO ERRUSO
+% 306
+
+% 307
+% REM ---- 3. Corpo principale ----
+% 308
+% ECHO ...lavoro vero e proprio...
+% 309
+% IF ERRORLEVEL 1 GOTO ERRLAV
+% 310
+% GOTO FINE
+% 311
+
+% 312
+% REM ---- 4. Gestori degli errori ----
+% 313
+% :ERRUSO
+% 314
+% ECHO Uso: SCRIPT parametro
+% 315
+% SET ESITO=1
+% 316
+% GOTO FINE
+% 317
+
+% 318
+% :ERRLAV
+% 319
+% ECHO Errore durante il lavoro.
+% 320
+% SET ESITO=2
+% 321
+% GOTO FINE
+% 322
+
+% 323
+% REM ---- 5. Unica uscita ----
+% 324
+% :FINE
+% 325
+% REM ...pulizia di variabili e file temporanei...
+% 326
+% SET ESITO=
+% 327
+% \end{lstlisting}
+% 328
+
+% 329
+% Si noti la struttura in cinque blocchi:
+% 330
+% \begin{enumerate}
+% 331
+%   \item l'\textbf{inizializzazione} imposta le variabili, compreso un codice di
+% 332
+%         esito \lstinline|ESITO| inizialmente a zero;
+% 333
+%   \item i \textbf{controlli} dei parametri deviano subito verso un gestore
+% 334
+%         d'errore;
+% 335
+%   \item il \textbf{corpo} termina con un \lstinline|GOTO FINE| esplicito, che
+% 336
+%         impedisce di ``cadere'' per distrazione dentro i gestori d'errore;
+% 337
+%   \item ogni \textbf{gestore d'errore} stampa un messaggio, imposta
+% 338
+%         \lstinline|ESITO| e termina con \lstinline|GOTO FINE|;
+% 339
+%   \item il blocco \textbf{:FINE} è l'unico in cui avviene la pulizia.
+% 340
+% \end{enumerate}
+% 341
+
+% 342
+% \paragraph{Attenzione al \lstinline|GOTO FINE| prima dei gestori.}
+% 343
+% Se si dimentica il \lstinline|GOTO FINE| al termine del corpo principale,
+% 344
+% l'esecuzione prosegue nella riga successiva, che è la prima etichetta d'errore:
+% 345
+% lo script segnalerebbe un errore anche quando tutto è andato bene.
+% 346
+% È l'errore più frequente nell'uso di questa tecnica.
+% 347
+
+% 348
+% \subsection{Un esempio completo}
+% 349
+
+% 350
+% Lo script seguente copia i file \lstinline|.DOC| di una cartella in un'altra,
+% 351
+% passando per una cartella temporanea di lavoro che va sempre ripulita.
+% 352
+
+% 353
+% \begin{lstlisting}[caption={\lstinline|BACKUP.BAT|: copia di sicurezza con unica uscita},label={lst:backup}]
+% 354
+% @ECHO OFF
+% 355
+% REM ==========================================================
+% 356
+% REM  BACKUP.BAT - copia i file .DOC da una cartella a un'altra
+% 357
+% REM  Uso: BACKUP origine destinazione
+% 358
+% REM ==========================================================
+% 359
+
+% 360
+% REM ---- Inizializzazione ----
+% 361
+% SET ESITO=0
+% 362
+% SET TEMPDIR=C:\TEMP\BKP
+% 363
+
+% 364
+% REM ---- Controllo dei parametri ----
+% 365
+% IF "%1"=="" GOTO ERRUSO
+% 366
+% IF "%2"=="" GOTO ERRUSO
+% 367
+% IF NOT EXIST %1\NUL GOTO ERRORIG
+% 368
+% IF NOT EXIST %2\NUL GOTO ERRDEST
+% 369
+
+% 370
+% REM ---- Corpo principale ----
+% 371
+% ECHO Preparo la cartella temporanea...
+% 372
+% MD %TEMPDIR%
+% 373
+% COPY %1\*.DOC %TEMPDIR% > NUL
+% 374
+% IF ERRORLEVEL 1 GOTO ERRCOPIA
+% 375
+
+% 376
+% ECHO Copio nella destinazione...
+% 377
+% COPY %TEMPDIR%\*.DOC %2 > NUL
+% 378
+% IF ERRORLEVEL 1 GOTO ERRCOPIA
+% 379
+
+% 380
+% ECHO Backup completato.
+% 381
+% GOTO FINE
+% 382
+
+% 383
+% REM ---- Gestori degli errori ----
+% 384
+% :ERRUSO
+% 385
+% ECHO Uso: BACKUP origine destinazione
+% 386
+% SET ESITO=1
+% 387
+% GOTO FINE
+% 388
+
+% 389
+% :ERRORIG
+% 390
+% ECHO Errore: la cartella %1 non esiste.
+% 391
+% SET ESITO=2
+% 392
+% GOTO FINE
+% 393
+
+% 394
+% :ERRDEST
+% 395
+% ECHO Errore: la cartella %2 non esiste.
+% 396
+% SET ESITO=3
+% 397
+% GOTO FINE
+% 398
+
+% 399
+% :ERRCOPIA
+% 400
+% ECHO Errore durante la copia dei file.
+% 401
+% SET ESITO=4
+% 402
+% GOTO FINE
+% 403
+
+% 404
+% REM ---- Unica uscita ----
+% 405
+% :FINE
+% 406
+% IF EXIST %TEMPDIR%\*.DOC DEL %TEMPDIR%\*.DOC
+% 407
+% IF EXIST %TEMPDIR%\NUL RD %TEMPDIR%
+% 408
+% IF "%ESITO%"=="0" ECHO Esito: OK
+% 409
+% IF NOT "%ESITO%"=="0" ECHO Esito: ERRORE numero %ESITO%
+% 410
+% SET ESITO=
+% 411
+% SET TEMPDIR=
+% 412
+% \end{lstlisting}
+% 413
+
+% 414
+% Osserviamo che:
+% 415
+% \begin{itemize}
+% 416
+%   \item il test \lstinline|IF NOT EXIST %1\NUL| è il metodo classico per
+% 417
+%         verificare l'esistenza di una \emph{cartella}: il dispositivo
+% 418
+%         \lstinline|NUL| risulta presente in ogni directory esistente;
+% 419
+%   \item la cartella temporanea viene cancellata nel blocco \lstinline|:FINE|
+% 420
+%         quale che sia la strada percorsa, perché \emph{tutte} le strade
+% 421
+%         passano da lì. Se la pulizia è prevista solo nel punto d'arrivo
+% 422
+%         ``felice'', un errore a metà lascia file inutili sul disco;
+% 423
+%   \item il test \lstinline|IF EXIST| prima di \lstinline|DEL| e
+% 424
+%         \lstinline|RD| evita messaggi d'errore quando la cartella temporanea
+% 425
+%         non è ancora stata creata (per esempio se l'errore è avvenuto nei
+% 426
+%         controlli iniziali);
+% 427
+%   \item le ultime due righe liberano la memoria d'ambiente.
+% 428
+% \end{itemize}
+% 429
+
+% 430
+% \subsection{Il codice di uscita}
+% 431
+
+% 432
+% In MS-DOS un file batch \emph{non} può restituire direttamente un codice di
+% 433
+% uscita tramite \lstinline|ERRORLEVEL|. Per questo nell'esempio si usa la
+% 434
+% variabile \lstinline|ESITO|, che viene letta e stampata nel blocco finale.
+% 435
+% Nelle versioni di Windows basate sull'interprete \lstinline|CMD.EXE| esiste
+% 436
+% invece il comando \lstinline|EXIT /B n|, che consente di restituire un codice
+% 437
+% al chiamante. In tal caso l'unica uscita diventa:
+% 438
+
+% 439
+% \begin{lstlisting}[caption={Unica uscita su CMD.EXE (non valido in MS-DOS)},label={lst:cmd}]
+% 440
+% :FINE
+% 441
+% REM ...pulizia...
+% 442
+% EXIT /B %ESITO%
+% 443
+% \end{lstlisting}
+% 444
+
+% 445
+% L'idea resta la stessa: un'unica riga di terminazione, raggiunta da tutti i
+% 446
+% percorsi.
+% 447
+
+% 448
+% \subsection{Le uscite multiple nei cicli}
+% 449
+
+% 450
+% Si è già detto che \lstinline|GOTO| dentro un \lstinline|FOR| è problematico.
+% 451
+% Il modo corretto di rispettare l'unica uscita è accumulare lo stato in una
+% 452
+% variabile e controllarla al termine del ciclo:
+% 453
+
+% 454
+% \begin{lstlisting}[caption={Errore rilevato dentro un FOR},label={lst:forerr}]
+% 455
+% SET ERR=0
+% 456
+% FOR %%F IN (%1\*.DOC) DO CALL CONTROLLA.BAT %%F
+% 457
+% IF "%ERR%"=="1" GOTO ERRFILE
+% 458
+% \end{lstlisting}
+% 459
+
+% 460
+% Il file \lstinline|CONTROLLA.BAT| imposta \lstinline|ERR=1| se trova un
+% 461
+% problema; il \lstinline|GOTO| avviene solo a ciclo concluso.
+% 462
+
+% 463
+% \subsection{Pro e contro}
+% 464
+
+% 465
+% \paragraph{Vantaggi.}
+% 466
+% \begin{itemize}
+% 467
+%   \item La pulizia delle risorse (variabili, file temporanei) è scritta in
+% 468
+%         un solo punto.
+% 469
+%   \item La modifica di quanto accade alla fine dello script richiede un solo
+% 470
+%         intervento.
+% 471
+%   \item La struttura è prevedibile: chi legge sa dove cercare gestori
+% 472
+%         d'errore e chiusura.
+% 473
+% \end{itemize}
+% 474
+
+% 475
+% \paragraph{Svantaggi.}
+% 476
+% \begin{itemize}
+% 477
+%   \item Servono più etichette e più righe; negli script brevissimi
+% 478
+%         (tre o quattro righe) l'approccio può risultare sproporzionato.
+% 479
+%   \item Il flusso con molti \lstinline|GOTO| può diventare intricato se le
+% 480
+%         etichette non hanno nomi chiari. Conviene scegliere nomi
+% 481
+%         espressivi, con prefisso \lstinline|ERR| per i gestori d'errore,
+% 482
+%         ricordando il limite degli otto caratteri.
+% 483
+% \end{itemize}
+% 484
+
+% 485
+% \section{Buone pratiche}
+% 486
+
+% 487
+% \begin{enumerate}
+% 488
+%   \item Iniziare con \lstinline|@ECHO OFF| e commentare con \lstinline|REM|
+% 489
+%         l'inizio di ogni blocco.
+% 490
+%   \item Verificare sempre i parametri prima di usarli.
+% 491
+%   \item Racchiudere tra virgolette i parametri nei confronti.
+% 492
+%   \item Testare \lstinline|ERRORLEVEL| in ordine decrescente.
+% 493
+%   \item Usare nomi di etichetta di al più otto caratteri e distinti nei primi
+% 494
+%         otto.
+% 495
+%   \item Terminare il corpo principale con un \lstinline|GOTO FINE| esplicito.
+% 496
+%   \item Concentrare la pulizia sotto \lstinline|:FINE| e liberare ogni
+% 497
+%         variabile creata.
+% 498
+%   \item Non inserire \lstinline|GOTO| nel corpo di un \lstinline|FOR|.
+% 499
+% \end{enumerate}
+% 500
+
+% 501
+% \section{Esercizi}
+% 502
+
+% 503
+% \begin{enumerate}
+% 504
+%   \item Scrivere uno script \lstinline|CANCELLA.BAT| che cancella il file
+% 505
+%         passato come primo parametro, dopo aver verificato che il parametro
+% 506
+%         sia presente e che il file esista. Lo script deve avere un'unica
+% 507
+%         uscita.
+% 508
+%   \item Modificare \lstinline|BACKUP.BAT| in modo che, se la destinazione
+% 509
+%         non esiste, venga creata anziché segnalare un errore.
+% 510
+%   \item Scrivere uno script con un menu a tre voci che usa
+% 511
+%         \lstinline|CHOICE| e \lstinline|IF ERRORLEVEL| in ordine decrescente
+% 512
+%         per saltare alle varie opzioni, e che torna sempre a \lstinline|:FINE|
+% 513
+%         per terminare.
+% 514
+%   \item Spiegare perché, nel listato~\ref{lst:male}, un errore di copia lascia
+% 515
+%         un file temporaneo sul disco, e riscrivere lo script secondo lo
+% 516
+%         schema del listato~\ref{lst:schema}.
+% 517
+%   \item \emph{Per approfondire:} cosa accade in \lstinline|BACKUP.BAT| se si
+% 518
+%         dimentica il \lstinline|GOTO FINE| subito dopo il messaggio
+% 519
+%         ``Backup completato''? Provare per credere.
+% 520
+% \end{enumerate}
+% 521
+
+% 522
+% \section{Riepilogo}
+% 523
+
+% 524
+% \begin{itemize}
+% 525
+%   \item Un file batch è un file di testo con estensione \lstinline|.BAT|
+% 526
+%         contenente comandi del sistema operativo.
+% 527
+%   \item Parametri (\lstinline|%1|--\lstinline|%9|), variabili
+% 528
+%         (\lstinline|SET|) e condizioni (\lstinline|IF|) permettono di
+% 529
+
+% 
+%         scrivere script flessibili.
+% 530
+%   \item Con \lstinline|:ETICHETTA| e \lstinline|GOTO| si ottengono salti e
+% 531
+%         cicli; in MS-DOS contano solo gli otto primi caratteri del nome.
+% 532
+%   \item Il principio dell'\textbf{unica uscita} impone che ogni percorso
+% 533
+%         dello script, regolare o d'errore, termini sotto la stessa
+% 534
+%         etichetta \lstinline|:FINE|, dove si concentra tutta la pulizia.
+% 535
+% \end{itemize}
+
+
+
+\end{document}

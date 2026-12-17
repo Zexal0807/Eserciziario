@@ -1,0 +1,80 @@
+\definecolor{mainColor}{RGB}{25, 102, 250}
+
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings} % Per codice
+% \usepackage{ragged2e}
+\usepackage{graphicx}
+% \usepackage{tikz}
+\usetikzlibrary{calc, circuits.logic.US, positioning}
+\usetikzlibrary{trees,shapes,arrows.meta,positioning}
+
+\tikzset{circuit logic US, every circuit symbol/.style={scale=1.2}}
+\usepackage{booktabs}
+
+\usepackage[none]{hyphenat}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{listings,skins}
+
+% ---------- Linguaggio batch ----------
+\lstdefinelanguage{batch}{
+  morekeywords={echo,rem,set,if,else,goto,for,in,do,call,shift,exist,not,
+    errorlevel,pause,copy,xcopy,del,type,mkdir,md,rmdir,rd,cd,exit,choice,
+    ren,dir,cls,find,sort,more},
+  sensitive=false,
+  morecomment=[l]{REM},
+  morecomment=[l]{::},
+  morestring=[b]",
+}
+
+% ---------- Stile batch ----------
+\lstdefinestyle{batchstyle}{
+  language=batch,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{red!60!black},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{gray!60},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=1.5em,
+  aboveskip=1em,
+  belowskip=1em
+}
+
+% ---------- Ambiente 1: listing con stile batch ----------
+\lstnewenvironment{batchcode}[1][]
+  {\lstset{style=batchstyle,#1}}
+  {}
+
+% ---------- Ambiente 2: finestra DOS (senza stile batch) ----------
+\newtcblisting{dosbox}{
+  colback=black, colframe=gray!60, coltext=white,
+  listing only, boxrule=0.8pt, arc=1mm,
+  listing options={
+    style={},                % azzera qualsiasi stile ereditato
+    language={},             % nessun linguaggio
+    basicstyle=\ttfamily\small\color{white},
+    columns=fixed,
+    keepspaces=true,
+    showstringspaces=false,
+    numbers=none,
+    frame=none,
+    breaklines=true,
+    xleftmargin=0pt,
+    literate=
+      {è}{{\`e}}1 {à}{{\`a}}1 {ù}{{\`u}}1
+      {ì}{{\`i}}1 {ò}{{\`o}}1 {é}{{\'e}}1
+  }
+}
